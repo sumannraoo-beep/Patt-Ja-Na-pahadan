@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Akshita ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    .container {
+      background: rgba(0,0,0,0.3);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    h1 { font-size: 2.5rem; }
+    p { font-size: 1.2rem; margin: 20px 0; }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    .yes { background-color: #00ff88; color: black; }
+    .no { background-color: #ff4d4d; color: white; position: relative; }
+
+    button:hover { transform: scale(1.1); }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heart" style="left:10%; animation-duration:5s;"></div>
+  <div class="heart" style="left:30%; animation-duration:7s;"></div>
+  <div class="heart" style="left:50%; animation-duration:6s;"></div>
+  <div class="heart" style="left:70%; animation-duration:8s;"></div>
+  <div class="heart" style="left:90%; animation-duration:5.5s;"></div>
+
+  <div class="container">
+    <h1>Hello meri pahadan ❤️</h1>
+    <p>Pls pat jao na... 🥺❤️</p>
+    <p>Waise main tumhare saare nakhre utha sakta hu 😌❤️</p>
+    <p>Pat jao na ❤️🥺</p>
+
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" onmouseover="moveButton()">No 😢</button>
+  </div>
+
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML = "<h1 style='color:white; text-align:center; margin-top:40vh;'>I Love You So Much Akshita ❤️🥰</h1><canvas id='fireworks'></canvas>";
+      startFireworks();
+    }
+
+    function moveButton() {
+      const btn = document.querySelector('.no');
+      btn.style.position = 'absolute';
+      btn.style.top = Math.random() * window.innerHeight + 'px';
+      btn.style.left = Math.random() * window.innerWidth + 'px';
+    }
+
+    function startFireworks() {
+      const canvas = document.getElementById('fireworks');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let particles = [];
+
+      function createFirework(x, y) {
+        for (let i = 0; i < 50; i++) {
+          particles.push({
+            x: x,
+            y: y,
+            radius: Math.random() * 2 + 1,
+            color: `hsl(${Math.random()*360},100%,50%)`,
+            speedX: (Math.random() - 0.5) * 6,
+            speedY: (Math.random() - 0.5) * 6,
+            life: 100
+          });
+        }
+      }
+
+      function animate() {
+        ctx.fillStyle = 'rgba(0,0,0,0.2)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p, i) => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.life--;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          if (p.life <= 0) particles.splice(i, 1);
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      setInterval(() => {
+        createFirework(Math.random() * canvas.width, Math.random() * canvas.height / 2);
+      }, 500);
+
+      animate();
+    }
+  </script>
+</body>
+</html>
